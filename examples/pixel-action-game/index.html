@@ -3,13 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- [自定义] 修改游戏标题 -->
-    <title>弓箭手闯关</title>
+    <title>像素雷电 - Pixel Raiden</title>
     <style>
-        /* ============================================
-         * 像素字体嵌入 (Ark Pixel 12px)
-         * 字体文件放在 fonts/ 目录
-         * ============================================ */
+        /* 引入 Ark Pixel 字体（本地） */
         @font-face {
             font-family: 'Ark Pixel 12px';
             src: url('fonts/ark-pixel-12px-proportional-zh_cn.otf.woff2') format('woff2');
@@ -18,6 +14,7 @@
             font-display: swap;
             unicode-range: U+4E00-9FFF, U+3000-303F;
         }
+
         @font-face {
             font-family: 'Ark Pixel 12px';
             src: url('fonts/ark-pixel-12px-proportional-latin.otf.woff2') format('woff2');
@@ -27,7 +24,11 @@
             unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
         body {
             background: #000;
@@ -37,14 +38,11 @@
             min-height: 100vh;
             font-family: 'Ark Pixel 12px', 'Courier New', monospace;
             overflow: hidden;
-            /* 关键：禁用字体平滑，保持像素硬边缘 */
+            /* 禁用平滑，保持硬边缘 */
             font-smooth: never;
             -webkit-font-smoothing: none;
         }
 
-        /* ============================================
-         * CRT 容器变换 - 模拟CRT显示器弯曲
-         * ============================================ */
         #game-container {
             position: relative;
             transform-style: preserve-3d;
@@ -60,13 +58,12 @@
             background: #000;
         }
 
-        /* ============================================
-         * UI 覆盖层 - 分数、血量等信息
-         * ============================================ */
         #ui-overlay {
             position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
             color: #0f0;
             text-shadow: 0 0 5px #0f0;
@@ -78,28 +75,31 @@
             font-family: 'Ark Pixel 12px', 'Courier New', monospace;
             letter-spacing: 1px;
             image-rendering: pixelated;
+            image-rendering: crisp-edges;
             font-smooth: never;
             -webkit-font-smoothing: none;
         }
 
-        /* ============================================
-         * 像素心形血量 (CSS box-shadow 技术)
-         * 每个心形 = 7×6 像素网格
-         * ============================================ */
+        /* 像素风心形血量 */
         .pixel-heart, .pixel-heart-empty {
             display: inline-block;
-            width: 14px; height: 12px;
+            width: 14px;
+            height: 12px;
             position: relative;
             margin: 0 2px;
             vertical-align: middle;
             image-rendering: pixelated;
         }
+
         .pixel-heart::after, .pixel-heart-empty::after {
             content: '';
             position: absolute;
-            left: 2px; top: 0;
-            width: 2px; height: 2px;
+            left: 2px;
+            top: 0;
+            width: 2px;
+            height: 2px;
         }
+
         .pixel-heart::after {
             background: #f33;
             box-shadow:
@@ -110,6 +110,7 @@
                 2px 8px 0 #f33, 4px 8px 0 #f33, 6px 8px 0 #f33,
                 4px 10px 0 #f33;
         }
+
         .pixel-heart-empty::after {
             background: #411;
             box-shadow:
@@ -121,13 +122,12 @@
                 4px 10px 0 #411;
         }
 
-        /* ============================================
-         * 开始/结束画面
-         * ============================================ */
         #start-screen, #game-over-screen {
             position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             background: rgba(0, 0, 0, 0.9);
             display: flex;
             flex-direction: column;
@@ -142,6 +142,7 @@
             margin-bottom: 20px;
             letter-spacing: 3px;
             font-family: 'Ark Pixel 12px', 'Courier New', monospace;
+            image-rendering: pixelated;
         }
 
         .instruction {
@@ -149,18 +150,27 @@
             margin: 5px 0;
             color: #fff;
             font-family: 'Ark Pixel 12px', 'Courier New', monospace;
+            image-rendering: pixelated;
         }
 
-        .blink { animation: blink 1s infinite; }
-        @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
-        .hidden { display: none; }
+        .blink {
+            animation: blink 1s infinite;
+        }
 
-        /* ============================================
-         * CRT 调试面板 (右上角可展开)
-         * ============================================ */
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* CRT调试面板 */
         #crt-debug-panel {
             position: fixed;
-            top: 10px; right: 10px;
+            top: 10px;
+            right: 10px;
             background: rgba(0, 0, 0, 0.9);
             border: 2px solid #0f0;
             padding: 15px;
@@ -172,18 +182,61 @@
             overflow-y: auto;
             z-index: 1000;
             box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+            /* CRT弯曲效果 */
+            transform-style: preserve-3d;
             transform: perspective(500px) rotateX(3deg) rotateY(-2deg);
+            image-rendering: pixelated;
         }
-        #crt-debug-panel h3 { margin: 0 0 10px 0; font-size: 12px; color: #0ff; text-shadow: 0 0 5px #0ff; }
-        .crt-control { margin: 8px 0; }
-        .crt-control label { display: block; margin-bottom: 3px; font-size: 9px; }
-        .crt-control input[type="range"] { width: 100%; height: 3px; background: #222; border: 1px solid #0f0; }
-        .crt-control input[type="range"]::-webkit-slider-thumb { width: 10px; height: 10px; background: #0f0; cursor: pointer; box-shadow: 0 0 5px #0f0; }
-        .crt-value { float: right; color: #ff0; }
+
+        #crt-debug-panel h3 {
+            margin: 0 0 10px 0;
+            font-size: 12px;
+            color: #0ff;
+            text-shadow: 0 0 5px #0ff;
+            font-family: 'Ark Pixel 12px', 'Courier New', monospace;
+        }
+
+        .crt-control {
+            margin: 8px 0;
+        }
+
+        .crt-control label {
+            display: block;
+            margin-bottom: 3px;
+            font-size: 9px;
+            font-family: 'Ark Pixel 12px', 'Courier New', monospace;
+        }
+
+        .crt-control input[type="range"] {
+            width: 100%;
+            height: 3px;
+            background: #222;
+            outline: none;
+            border: 1px solid #0f0;
+        }
+
+        .crt-control input[type="range"]::-webkit-slider-thumb {
+            width: 10px;
+            height: 10px;
+            background: #0f0;
+            cursor: pointer;
+            box-shadow: 0 0 5px #0f0;
+        }
+
+        .crt-control input[type="checkbox"] {
+            margin-right: 5px;
+        }
+
+        .crt-value {
+            float: right;
+            color: #ff0;
+            font-family: 'Ark Pixel 12px', 'Courier New', monospace;
+        }
 
         #toggle-crt-panel {
             position: fixed;
-            top: 10px; right: 10px;
+            top: 10px;
+            right: 10px;
             background: rgba(0, 0, 0, 0.8);
             border: 2px solid #0f0;
             color: #0f0;
@@ -192,74 +245,124 @@
             font-family: 'Ark Pixel 12px', 'Courier New', monospace;
             font-size: 10px;
             z-index: 999;
+            /* CRT弯曲效果 */
             transform: perspective(500px) rotateX(2deg);
+            image-rendering: pixelated;
         }
-        #toggle-crt-panel:hover { background: rgba(0, 255, 0, 0.2); }
+
+        #toggle-crt-panel:hover {
+            background: rgba(0, 255, 0, 0.2);
+        }
     </style>
 </head>
 <body>
     <button id="toggle-crt-panel">CRT设置</button>
-
+    
     <div id="crt-debug-panel" class="hidden">
         <h3>◆ CRT FILTER SETTINGS ◆</h3>
+        
         <div class="crt-control">
-            <label>屏幕弯曲 <span class="crt-value" id="val-curvature">0.27</span></label>
+            <label>
+                屏幕弯曲 (Curvature)
+                <span class="crt-value" id="val-curvature">0.27</span>
+            </label>
             <input type="range" id="ctrl-curvature" min="0" max="0.5" step="0.01" value="0.27">
         </div>
+
         <div class="crt-control">
-            <label>桶形失真 <span class="crt-value" id="val-barrel">0.05</span></label>
+            <label>
+                桶形失真 (Barrel)
+                <span class="crt-value" id="val-barrel">0.05</span>
+            </label>
             <input type="range" id="ctrl-barrel" min="0" max="0.2" step="0.01" value="0.05">
         </div>
+
         <div class="crt-control">
-            <label>RGB分色 <span class="crt-value" id="val-aberration">0.0032</span></label>
+            <label>
+                RGB分色 (Aberration)
+                <span class="crt-value" id="val-aberration">0.0032</span>
+            </label>
             <input type="range" id="ctrl-aberration" min="0" max="0.01" step="0.0001" value="0.0032">
         </div>
+
         <div class="crt-control">
-            <label>扫描线 <span class="crt-value" id="val-scanline">0.35</span></label>
+            <label>
+                扫描线强度 (Scanlines)
+                <span class="crt-value" id="val-scanline">0.35</span>
+            </label>
             <input type="range" id="ctrl-scanline" min="0" max="1" step="0.05" value="0.35">
         </div>
+
         <div class="crt-control">
-            <label>荧光余晖 <span class="crt-value" id="val-glow">0.35</span></label>
+            <label>
+                荧光余晖 (Glow)
+                <span class="crt-value" id="val-glow">0.35</span>
+            </label>
             <input type="range" id="ctrl-glow" min="0" max="1" step="0.05" value="0.35">
         </div>
+
         <div class="crt-control">
-            <label>噪点 <span class="crt-value" id="val-noise">0.05</span></label>
+            <label>
+                静态噪点 (Noise)
+                <span class="crt-value" id="val-noise">0.05</span>
+            </label>
             <input type="range" id="ctrl-noise" min="0" max="0.2" step="0.01" value="0.05">
         </div>
+
         <div class="crt-control">
-            <label>闪烁 <span class="crt-value" id="val-flicker">0.04</span></label>
+            <label>
+                屏幕闪烁 (Flicker)
+                <span class="crt-value" id="val-flicker">0.04</span>
+            </label>
             <input type="range" id="ctrl-flicker" min="0" max="0.1" step="0.01" value="0.04">
         </div>
+
         <div class="crt-control">
-            <label>亮度 <span class="crt-value" id="val-brightness">1.1</span></label>
+            <label>
+                亮度 (Brightness)
+                <span class="crt-value" id="val-brightness">1.1</span>
+            </label>
             <input type="range" id="ctrl-brightness" min="0.5" max="2" step="0.1" value="1.1">
         </div>
+
         <div class="crt-control">
-            <label>对比度 <span class="crt-value" id="val-contrast">0.8</span></label>
+            <label>
+                对比度 (Contrast)
+                <span class="crt-value" id="val-contrast">0.8</span>
+            </label>
             <input type="range" id="ctrl-contrast" min="0.5" max="2" step="0.1" value="0.8">
         </div>
+
         <div class="crt-control">
-            <label><input type="checkbox" id="ctrl-retrace" checked> 扫描线</label>
+            <label>
+                <input type="checkbox" id="ctrl-retrace" checked>
+                启用扫描线
+            </label>
         </div>
+
         <div class="crt-control">
-            <label><input type="checkbox" id="ctrl-dotmask" checked> 点阵遮罩</label>
+            <label>
+                <input type="checkbox" id="ctrl-dotmask" checked>
+                启用点阵遮罩
+            </label>
         </div>
+
         <hr style="border-color: #0f03; margin: 8px 0;">
         <h3 style="color: #ff0; font-size: 11px;">◆ 游戏调试 ◆</h3>
         <div class="crt-control">
-            <label><input type="checkbox" id="ctrl-godmode"> 无敌模式 (死亡回3血)</label>
+            <label>
+                <input type="checkbox" id="ctrl-godmode">
+                无敌模式 (死亡回3血)
+            </label>
         </div>
     </div>
 
     <div id="game-container">
-        <!-- [自定义] 修改 canvas 尺寸 -->
         <canvas id="game-canvas" width="320" height="400"></canvas>
-
+        
         <div id="ui-overlay">
             <div class="ui-text">SCORE: <span id="score">0</span></div>
-            <div class="ui-text" style="display: flex; align-items: center; height: 14px;">
-                LIVES: <span id="lives" style="display: inline-flex; margin-left: 4px;"></span>
-            </div>
+            <div class="ui-text" style="display: flex; align-items: center; height: 14px;">LIVES: <span id="lives" style="display: inline-flex; margin-left: 4px;"></span></div>
             <div class="ui-text">STAGE: <span id="stage">1</span></div>
             <div class="ui-text">WEAPON: <span id="weapon">LV1</span></div>
             <div style="margin-top: 5px;">
@@ -267,15 +370,17 @@
                 <div style="width: 100px; height: 4px; background: #222; border: 1px solid #0f0;">
                     <div id="stage-progress" style="width: 0%; height: 100%; background: #0f0; transition: width 0.3s;"></div>
                 </div>
-                <div class="ui-text" style="font-size: 8px; margin-top: 2px;"><span id="kill-progress">0/20</span></div>
+                <div class="ui-text" style="font-size: 8px; margin-top: 2px;">
+                    <span id="kill-progress">0/20</span>
+                </div>
             </div>
         </div>
 
-        <!-- [自定义] 修改游戏名称和操作说明 -->
         <div id="start-screen">
-            <div class="title">◆ PIXEL GAME ◆</div>
+            <div class="title">◆ PIXEL RAIDEN ◆</div>
             <div class="instruction">▲ ARROW KEYS - MOVE</div>
             <div class="instruction">▲ HOLD SPACE - SHOOT</div>
+            <div class="instruction">▲ KILL ENEMIES - POWER UP</div>
             <div class="instruction" style="margin-top: 20px; color: #0f0;" class="blink">PRESS SPACE TO START</div>
         </div>
 
@@ -287,7 +392,6 @@
         </div>
     </div>
 
-    <!-- 加载顺序：CRT滤镜 → 音频 → 游戏逻辑（不使用 ES Module，支持 file:// 直接打开） -->
     <script src="CRTFilter.js"></script>
     <script src="audio.js"></script>
     <script src="game.js"></script>
