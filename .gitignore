@@ -37,3 +37,6 @@ temp_*.png
 test_output/
 output/
 images/
+
+# CodeFlicker
+.codeflicker/

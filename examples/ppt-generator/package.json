@@ -1,0 +1,11 @@
+{
+  "name": "game-industry-ppt-2025",
+  "version": "1.0.0",
+  "description": "Generate 2025 Game Industry Research PPT",
+  "main": "generate_game_industry_ppt.js",
+  "dependencies": {
+    "echarts": "^5.4.3",
+    "pptxgenjs": "^3.12.0",
+    "puppeteer": "^21.0.0"
+  }
+}
