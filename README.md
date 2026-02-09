@@ -2,7 +2,7 @@
 
 This repository contains a collection of CodeFlicker skills for various tasks.
 
-[产品介绍](https://codeflicker.corp.kuaishou.com/flow/share/1PVHte_Gosevq-440XTFef)
+[产品介绍](https://codeflicker.corp.kuaishou.com/flow/share/1PVHte_Gosevq-440XTFe)
 
 ## 什么是 Skill？
 
