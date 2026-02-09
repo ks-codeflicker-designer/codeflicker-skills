@@ -2,6 +2,8 @@
 
 This repository contains a collection of CodeFlicker skills for various tasks.
 
+[产品介绍](https://codeflicker.corp.kuaishou.com/flow/share/1PVHte_Gosevq-440XTFef)
+
 ## 什么是 Skill？
 
 **Skill** 是 CodeFlicker AI 编程助手的**领域知识扩展模块**，它为 AI 提供特定任务的专业指导和最佳实践。
@@ -157,3 +159,6 @@ When adding new skills:
 ## License
 
 Each skill may have its own license. Please refer to the LICENSE file in each skill directory.
+
+
+[https://codeflicker.corp.kuaishou.com/flow/share/1PVHte_Gosevq-440XTFe]: https://codeflicker.corp.kuaishou.com/flow/share/1PVHte_Gosevq-440XTFe
