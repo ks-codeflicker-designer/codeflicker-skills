@@ -111,29 +111,7 @@ your-project/
 
 ---
 
-## 如何使用？
-
-当你向 CodeFlicker 发起请求时，AI 会自动：
-1. 识别任务类型
-2. 选择合适的 Skill
-3. 按照 Skill 的指导完成任务
-
-你也可以明确要求使用某个 Skill：
-```
-"使用 local-saas-app-expert skill 帮我创建一个任务管理应用"
-"使用 ppt-generator skill 帮我创建一个产品介绍 PPT"
-"使用 pixel-action-game skill 创建一个太空射击游戏"
-```
-
-## Contributing
-
-When adding new skills:
-1. Create a new directory for your skill under `src/`
-2. Include a SKILL.md file as the entry point
-3. Add comprehensive documentation and examples
-4. Update this README with your skill description
-
-## TODO
+## Road Map
 
 ### （1）应用开发
 1. 支持更好的 UI 样式，组件库，图标库，提升美观度
@@ -157,6 +135,28 @@ When adding new skills:
 **对标：** [https://maker.taptap.cn/](https://maker.taptap.cn/)
 
 ---
+
+## 如何使用？
+
+当你向 CodeFlicker 发起请求时，AI 会自动：
+1. 识别任务类型
+2. 选择合适的 Skill
+3. 按照 Skill 的指导完成任务
+
+你也可以明确要求使用某个 Skill：
+```
+"使用 local-saas-app-expert skill 帮我创建一个任务管理应用"
+"使用 ppt-generator skill 帮我创建一个产品介绍 PPT"
+"使用 pixel-action-game skill 创建一个太空射击游戏"
+```
+
+## Contributing
+
+When adding new skills:
+1. Create a new directory for your skill under `src/`
+2. Include a SKILL.md file as the entry point
+3. Add comprehensive documentation and examples
+4. Update this README with your skill description
 
 ## License
 
