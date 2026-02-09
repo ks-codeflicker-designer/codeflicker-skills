@@ -54,6 +54,13 @@ your-project/
 - 小型 CRM/ERP 系统
 - 原型演示项目
 
+**Road Map：**
+1. 支持更好的 UI 样式，组件库，图标库，提升美观度
+2. 提升单次生成成功率
+3. 开发版本管理和迭代文档
+
+**对标：** [https://aistudio.google.com/](https://aistudio.google.com/)
+
 **详见：** [src/local-saas-app-expert/SKILL.md](src/local-saas-app-expert/SKILL.md)
 
 ---
@@ -79,6 +86,14 @@ your-project/
 - 数据分析报告
 - 教学课件
 - 商业提案
+
+**Road Map：**
+1. 提升美观度
+2. 解决图表可编辑性
+3. 支持更多排版样式，主题
+4. 支持更多分析模型
+
+**对标：** [https://tosea.ai/](https://tosea.ai/)
 
 **详见：** [src/ppt-generator/SKILL.md](src/ppt-generator/SKILL.md)
 
@@ -107,32 +122,13 @@ your-project/
 - 横版动作游戏
 - 浏览器小游戏原型
 
-**详见：** [src/pixel-action-game/SKILL.md](src/pixel-action-game/SKILL.md)
-
----
-
-## Road Map
-
-### （1）应用开发
-1. 支持更好的 UI 样式，组件库，图标库，提升美观度
-2. 提升单次生成成功率
-3. 开发版本管理和迭代文档
-
-**对标：** [https://aistudio.google.com/](https://aistudio.google.com/)
-
-### （2）PPT
-1. 提升美观度
-2. 解决图表可编辑性
-3. 支持更多排版样式，主题
-4. 支持更多分析模型
-
-**对标：** [https://tosea.ai/](https://tosea.ai/)
-
-### （3）游戏制作
+**Road Map：**
 1. 支持更多游戏模式
 2. 更好的游戏物料生产链路（音乐/美术）
 
 **对标：** [https://maker.taptap.cn/](https://maker.taptap.cn/)
+
+**详见：** [src/pixel-action-game/SKILL.md](src/pixel-action-game/SKILL.md)
 
 ---
 
