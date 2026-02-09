@@ -133,6 +133,31 @@ When adding new skills:
 3. Add comprehensive documentation and examples
 4. Update this README with your skill description
 
+## TODO
+
+### （1）应用开发
+1. 支持更好的 UI 样式，组件库，图标库，提升美观度
+2. 提升单次生成成功率
+3. 开发版本管理和迭代文档
+
+**对标：** [https://aistudio.google.com/](https://aistudio.google.com/)
+
+### （2）PPT
+1. 提升美观度
+2. 解决图表可编辑性
+3. 支持更多排版样式，主题
+4. 支持更多分析模型
+
+**对标：** [https://tosea.ai/](https://tosea.ai/)
+
+### （3）游戏制作
+1. 支持更多游戏模式
+2. 更好的游戏物料生产链路（音乐/美术）
+
+**对标：** [https://maker.taptap.cn/](https://maker.taptap.cn/)
+
+---
+
 ## License
 
 Each skill may have its own license. Please refer to the LICENSE file in each skill directory.
